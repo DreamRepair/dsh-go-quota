@@ -5,6 +5,10 @@
  * OpenCode Go API key through the composition's credentials service (falling
  * back to the environment and to `$DSH_HOME/.credentials.yaml`), then relays
  * the upstream usage document. The browser half polls that route.
+ *
+ * The route is registered with `auth: 'required'`, so the web server admits
+ * only an authenticated browser connection before the handler runs (DSH
+ * 0.4 replaced the old `Connection.requestRejection` helper with route auth).
  */
 import { readFileSync } from 'node:fs';
 import { homedir } from 'node:os';
@@ -105,14 +109,8 @@ export function apply(ctx) {
       ctx.webServer.register({
         kind: 'exact',
         path: ROUTE,
+        auth: 'required',
         handler: async (req, res) => {
-          const connection = ctx.get('connection');
-          const rejection = connection?.requestRejection?.(req);
-          if (rejection !== undefined) {
-            res.statusCode = rejection;
-            res.end();
-            return;
-          }
           if (req.method !== 'GET' && req.method !== 'HEAD') {
             res.setHeader('allow', 'GET, HEAD');
             sendJson(res, 405, { ok: false, message: 'use GET' });

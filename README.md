@@ -19,7 +19,7 @@
 
 ## 安装
 
-前提：DSH 0.2.x（Web 界面）+ 一个 OpenCode Go 订阅。
+前提：DSH 0.4.x（Web 界面，已在 0.4.0-rc.1 验证；`engines.dsh` 声明 `^0.4.0-rc.1`）+ 一个 OpenCode Go 订阅。
 
 ```bash
 git clone https://github.com/DreamRepair/dsh-go-quota.git
@@ -47,7 +47,7 @@ key 只在本地使用，请求只发往 `https://opencode.ai`，不经过任何
 
 | 文件 | 位置 | 作用 |
 | --- | --- | --- |
-| `index.js` | 主机进程 | 注册 `GET /go-quota/usage`，做连接鉴权，代浏览器请求上游，内存缓存 30 秒 |
+| `index.js` | 主机进程 | 注册 `GET /go-quota/usage`，路由声明 `auth: 'required'` 由 webServer 做连接鉴权，代浏览器请求上游，内存缓存 30 秒 |
 | `client.js` | 浏览器 | 在 `conversation.composer.dock` 槽位注册胶囊，每 60 秒轮询上面的路由 |
 | `cordis.patch.yml` | — | DSH bundle 的插件行：`id: go-quota` / `name: dsh-go-quota` |
 

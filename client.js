@@ -247,7 +247,7 @@ window.__ModuleLoader__.load({
       apply(ctx) {
         ctx.effect(() => {
           const tag = document.createElement('style');
-          tag.dataset.pluginCss = 'dsh-go-quota';
+          tag.dataset.plugin = 'dsh-go-quota';
           tag.textContent = CSS;
           document.head.appendChild(tag);
           return () => tag.remove();
